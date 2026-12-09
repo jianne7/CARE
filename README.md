@@ -47,14 +47,11 @@ Number-matching labels are costly to make: annotators need financial knowledge a
 conda create -n care python=3.10 -y
 conda activate care
 
-# Install a PyTorch build that matches your CUDA version first (https://pytorch.org)
 pip install torch
 
 pip install -r requirements.txt
 python -m spacy download en_core_web_sm
 ```
-
-> `konlpy` (used for the Korean dataset) needs a Java runtime (JDK 8+).
 
 ### Supported backbones (`--model_name`)
 
@@ -85,6 +82,9 @@ Each file is a JSON list of samples:
 
 ```json
 {
+  "num_index": 0,                    // index
+  "company": "AAA Corp.",            // company name
+  "filing_date": "2023-08-02",       // filing date of the source document
   "filing_content": "… source filing text …",
   "generated_article": "… LLM-generated article …",
   "article_numbers": [
@@ -95,7 +95,8 @@ Each file is a JSON list of samples:
       "hallucination": "Yes",        // "Yes" / "No"
       "need_calculation": "No",      // SEC only; numbers requiring calculation are excluded
       "gold_label": "$12.6 million"  // test only: correct number in article format, used for evaluation
-    }
+    },
+    ...
   ]
 }
 ```
