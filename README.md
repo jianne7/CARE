@@ -14,6 +14,9 @@ CARE has two modules:
 1. **Number Matching Module.** A LongT5 encoder reads `[source filing] </s> [generated article]`. Each number span is represented by the mean of its token embeddings. For each number in the article, the module scores every candidate number in the filing, plus a special *no answer* candidate, by inner product. It then picks the candidate with the highest softmax probability.
 2. **Number Formatting Module.** This module finds the filing's unit (e.g. *in thousands*, `단위: 백만원`) and applies it to the matched number. It then converts the result to the number format the article uses (`1.3 million`, `5.3B`, `750K`, `22억 5000만`, dates, quarters, …). If the formatted value differs from the article's number, CARE treats it as a hallucination and replaces it.
 
+<img width="1543" height="677" alt="overall care framework" src="https://github.com/user-attachments/assets/59360888-72cf-4224-b7e4-f6c8b18eca32" />
+
+
 ### Semi-supervised training
 
 Number-matching labels are costly to make: annotators need financial knowledge and must cross-check two documents. CARE therefore trains in three steps:
