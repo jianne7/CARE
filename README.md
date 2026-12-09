@@ -80,7 +80,7 @@ data/raw/
 
 Each file is a JSON list of samples:
 
-```json
+```jsonc
 {
   "num_index": 0,                    // index
   "company": "AAA Corp.",            // company name
